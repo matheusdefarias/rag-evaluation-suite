@@ -1,0 +1,23 @@
+[
+  {
+    "id": "cache-expiry",
+    "type": "qa",
+    "question": "How long do entries remain in the cache?",
+    "expected_answer": "Cache entries expire after 30 minutes.",
+    "relevant_documents": ["cache.txt"]
+  },
+  {
+    "id": "restore-frequency",
+    "type": "qa",
+    "question": "How frequently does the team test backup restoration?",
+    "expected_answer": "The team tests backup restoration once per quarter.",
+    "relevant_documents": ["backups.md"]
+  },
+  {
+    "id": "rotation",
+    "type": "qa",
+    "question": "When does the support rotation change and when are alerts reviewed?",
+    "expected_answer": "The rotation changes on Mondays and alerts are reviewed on Fridays.",
+    "relevant_documents": ["support.html", "alerts.csv"]
+  }
+]

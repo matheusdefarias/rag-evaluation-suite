@@ -1,0 +1,21 @@
+output = "../artifacts"
+
+[data]
+corpus = "demo/corpus"
+queries = "demo/cases.json"
+chunk_words = 100
+overlap_words = 20
+
+[retrieval]
+top_k = 2
+exact_index = "numpy"
+
+[[embedding_models]]
+name = "offline-smoke-test"
+model = "builtin:hash"
+
+[vector_db]
+embedding = "offline-smoke-test"
+workload = "queries"
+warmup = 1
+repetitions = 2

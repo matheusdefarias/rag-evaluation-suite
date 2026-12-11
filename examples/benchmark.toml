@@ -1,0 +1,83 @@
+# Change paths and Ollama model tags to use your own corpus and installed models.
+output = "../artifacts"
+
+[data]
+corpus = "demo/corpus"
+queries = "demo/cases.json"
+cache_dir = "../.cache/pdf-text"
+chunk_words = 150
+overlap_words = 30
+# Enable for scanned documents after installing the OCR extra.
+# ocr_languages = ["pt", "en"]
+# ocr_gpu = false
+
+[retrieval]
+exact_index = "faiss"
+top_k = 3
+batch_size = 32
+# device = "cpu"
+
+[[embedding_models]]
+name = "minilm"
+model = "sentence-transformers/all-MiniLM-L6-v2"
+
+[[embedding_models]]
+name = "bge-m3"
+model = "BAAI/bge-m3"
+
+[[embedding_models]]
+name = "e5-large"
+model = "intfloat/e5-large-v2"
+query_prefix = "query: "
+passage_prefix = "passage: "
+
+[[embedding_models]]
+name = "legal-bert"
+model = "nlpaueb/legal-bert-base-uncased"
+
+[llm]
+models = ["gemma2:2b"]
+embedding = "minilm"
+base_url = "http://127.0.0.1:11434"
+# judge = "gemma2:9b"
+temperature = 0.0
+max_tokens = 512
+num_ctx = 8192
+max_context_chars = 8000
+# language = "Brazilian Portuguese"
+save_context = false
+
+[vector_db]
+embedding = "minilm"
+workload = "queries"
+workers = 1
+warmup = 2
+repetitions = 3
+seed = 42
+
+# Enable only the backends you have installed and started.
+# [[backends]]
+# kind = "qdrant"
+# name = "qdrant-hnsw"
+# url = "http://127.0.0.1:6333"
+# index = "HNSW"
+# search_params = { hnsw_ef = 64 }
+# token_env = "QDRANT_API_KEY"
+#
+# [[backends]]
+# kind = "milvus"
+# name = "milvus-hnsw"
+# url = "http://127.0.0.1:19530"
+# index = "HNSW"
+# build_params = { M = 16, efConstruction = 128 }
+# search_params = { ef = 64 }
+# token_env = "MILVUS_TOKEN"
+#
+# [[backends]]
+# kind = "elasticsearch"
+# name = "elasticsearch-hnsw"
+# url = "https://localhost:9200"
+# index = "hnsw"
+# token_env = "ELASTIC_API_KEY"
+# ca_certs = "http_ca.crt"
+# search_params = { num_candidates = 100 }

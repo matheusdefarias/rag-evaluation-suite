@@ -1,0 +1,26 @@
+# Small, real-model benchmark. An Ollama server is required only for the LLM mode.
+output = "../artifacts"
+
+[data]
+corpus = "demo/corpus"
+queries = "demo/cases.json"
+chunk_words = 100
+overlap_words = 20
+
+[retrieval]
+top_k = 2
+exact_index = "faiss"
+device = "cpu"
+
+[[embedding_models]]
+name = "minilm"
+model = "sentence-transformers/all-MiniLM-L6-v2"
+
+[llm]
+models = ["gemma2:2b"]
+embedding = "minilm"
+
+[vector_db]
+embedding = "minilm"
+warmup = 2
+repetitions = 3
